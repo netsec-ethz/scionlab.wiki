@@ -51,7 +51,7 @@ The Coordinator DB contains the following:
   - port
   - label
   - installation type
-  - created / updated timestamps *(I don't find a correspondence of these)*
+  - created / updated timestamps *(I don't find a correspondence for these)*
   - configuration version
 - Connections 
   - is vpn
@@ -65,5 +65,9 @@ The migration would assume the infrastructure is in the DB already. It could loo
   - account ID and secret must be placed there?
   - set the password to something invalid. We will have to ask them to log in and change it.
 - Load the ASes. Load the connections and connect them to ASes in memory (we only have ~800 ASes and ~400 connections)
-- Create ASes
-  - Find ISDs, APs
+- Create ASes (with default services and 1 host)
+  - Find Users, ISDs, APs
+  - The configuration version of the host will be the old one+1
+  - Also find the border router and create the interface
+  - We do not need to preserve the user AS certificates if we generate new ones with a version high enough. Otherwise we will need to load them from a given directory.
+  - We don't need the `openvpn_ccd` files.
