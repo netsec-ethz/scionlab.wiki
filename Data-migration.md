@@ -17,6 +17,12 @@ In the scion-web DB we have the following:
 - TRCs
 - AS certificate
 - AS keys
-  - TBD
+  - as-sig 
+  - as-decrypt
+  - master0
+  - master1
 - AS core keys
-  - online key
+  - online
+  - offline
+  - core-sig
+
