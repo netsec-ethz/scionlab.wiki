@@ -14,7 +14,9 @@ There are several caveats:
   - Interfaces: per border router, then by interface number / ID
   - Attachment Point: per AS, then assume unique AP
 - We need to keep the same TRCs for the ISDs, and the same keys for the ASes.
-- We need to have the same DH and certificate for the VPN access *(do we?)*
+- We need to have the same CA for the VPN access; imported as (password protected) key/cert files
+  - the server keys/certs should be the same to have continuous operation (otherwise clients need to restart)
+  - ditto for same for server DH params (imported by not touching the dh.pem files on the attachment point hosts, should be automatic)
 
 In the scion-web DB we have the following:
 - AS topology (json file)
