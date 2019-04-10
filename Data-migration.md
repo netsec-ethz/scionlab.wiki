@@ -32,15 +32,9 @@ In the scion-web DB we have the following:
   - offline
   - core-sig
 
-The migration would assume it starts with no data in the DB. Otherwise we have to slightly change some steps.
 The migration could look like this:
-- [optional] Create simple model for the existing old scion-web DB (only the necessary PKs)
-- Create a manage.py command
-- Load the old data graph
-- Create ISDs
-- Create ASes (user=admin)
-- With the topology per AS we can create all hosts, services, border routers and interfaces (+ links)
-- Create an attachment point for the 4 ASes we have now (hardcoded list?), insert DH parameters + certificates
+- create a script that generates (hardcoded) SCIONLab ASes, links etc.
+- import only certs/keys
 
 # User ASes
 
@@ -62,15 +56,13 @@ The Coordinator DB contains the following:
 
 The migration would assume the infrastructure is in the DB already. It could look like this:
 
-- Create a new manage.py command
-- We first load the users via SQL, and create all of them on the new DB.
-  - account ID and secret must be placed there?
-  - ~set the password to something invalid. We will have to ask them to log in and change it.~
+- Dump to scion-coord database (to CSV, yaml, whatever).
+- We first create the users in django from the data dump
+  - account ID and secret can be ignored -- useless without backwards compatible API.
   - set the password hash to the old one and we will use the same hashing method for the new coordinator. ([#75](https://github.com/netsec-ethz/scionlab/issues/75))
-- Load the ASes. Load the connections and connect them to ASes in memory (we only have ~800 ASes and ~400 connections)
-- Create ASes (with default services and 1 host)
-  - Find Users, ISDs, APs
+- Create the UserASes from the information in the data dump
+  - Find Users, APs
+  - create the UserAS/AP link (using the normal functionality in the models).
   - The configuration version of the host will be the old one+1
-  - Also find the border router and create the interface
   - We do not need to preserve the user AS certificates if we generate new ones with a version high enough. Otherwise we will need to load them from a given directory.
   - We don't need the `openvpn_ccd` files.
