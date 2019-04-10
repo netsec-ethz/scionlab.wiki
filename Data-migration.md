@@ -66,7 +66,7 @@ The migration would assume the infrastructure is in the DB already. It could loo
 - We first load the users via SQL, and create all of them on the new DB.
   - account ID and secret must be placed there?
   - ~set the password to something invalid. We will have to ask them to log in and change it.~
-  - set the password hash to the old one and we will use the same hashing method for the new coordinator.
+  - set the password hash to the old one and we will use the same hashing method for the new coordinator. ([#75](https://github.com/netsec-ethz/scionlab/issues/75))
 - Load the ASes. Load the connections and connect them to ASes in memory (we only have ~800 ASes and ~400 connections)
 - Create ASes (with default services and 1 host)
   - Find Users, ISDs, APs
