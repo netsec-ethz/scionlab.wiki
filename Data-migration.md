@@ -58,7 +58,7 @@ The migration would assume the infrastructure is in the DB already. It could loo
 
 - Dump to scion-coord database (to CSV, yaml, whatever).
 - We first create the users in django from the data dump
-  - account ID and secret can be ignored -- useless without backwards compatible API.
+  - account ID and secret could be ignored if we don't support updating the user machine in place
   - set the password hash to the old one and we will use the same hashing method for the new coordinator. ([#75](https://github.com/netsec-ethz/scionlab/issues/75))
 - Create the UserASes from the information in the data dump
   - Find Users, APs
